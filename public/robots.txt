@@ -2,4 +2,21 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# AI search / citation — อนุญาตให้เก็บเพื่อให้ร้านถูกอ้างอิงในคำตอบ AI
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+# AI training — ปิดการเก็บข้อมูลเพื่อนำไปเทรน
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Applebot-Extended
+Disallow: /
+
 Sitemap: https://p19avenue.com/sitemap.xml

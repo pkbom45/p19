@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import StoreTemplate from "@/components/StoreTemplate";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo";
 
 const storeData = {
   logo: "/store-img/logo-tenant-B2-Lihua.jpg",
@@ -38,6 +41,30 @@ const storeData = {
   ],
 };
 
+export const metadata: Metadata = {
+  title: "Li Hua",
+  description: storeData.description,
+  alternates: { canonical: "/store/lihua/" },
+  openGraph: {
+    title: "Li Hua | P19 Avenue",
+    description: storeData.description,
+    url: "/store/lihua/",
+    images: [storeData.heroImage],
+  },
+};
+
 export default function LiHuaPage() {
-  return <StoreTemplate store={storeData} />;
+  return (
+    <>
+      <JsonLd
+        id="schema-breadcrumb"
+        data={breadcrumbSchema([
+          { name: "หน้าแรก", path: "/" },
+          { name: "ร้านค้าทั้งหมด", path: "/store/" },
+          { name: storeData.title, path: "/store/lihua/" },
+        ])}
+      />
+      <StoreTemplate store={storeData} />
+    </>
+  );
 }

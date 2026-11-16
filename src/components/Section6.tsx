@@ -69,7 +69,7 @@ export default function Section6() {
               variants={itemVariants}
             >
               <Image
-                src="/image/8.png"
+                src="/image/8.webp"
                 alt="P19 Avenue Layout"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

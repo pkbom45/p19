@@ -2,51 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://p19avenue.com/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://p19avenue.com/store</loc>
+    <loc>https://p19avenue.com/store/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://p19avenue.com/store/cafeamazon-p19</loc>
+    <loc>https://p19avenue.com/store/cafeamazon-p19/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://p19avenue.com/store/lihua</loc>
+    <loc>https://p19avenue.com/store/lihua/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://p19avenue.com/store/beyond</loc>
+    <loc>https://p19avenue.com/store/beyond/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://p19avenue.com/store/velaa</loc>
+    <loc>https://p19avenue.com/store/velaa/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://p19avenue.com/store/chaanin</loc>
+    <loc>https://p19avenue.com/store/chaanin/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://p19avenue.com/store/curf-studio</loc>
+    <loc>https://p19avenue.com/store/curf-studio/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://p19avenue.com/plan</loc>
+    <loc>https://p19avenue.com/plan/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://p19avenue.com/aboutus</loc>
+    <loc>https://p19avenue.com/aboutus/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

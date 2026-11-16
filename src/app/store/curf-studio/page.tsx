@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import StoreTemplate from "@/components/StoreTemplate";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo";
 
 const storeData = {
   logo: "/store-img/logo-tenant-A5-Curf%20Studio.jpg",
@@ -36,6 +39,30 @@ const storeData = {
   ],
 };
 
+export const metadata: Metadata = {
+  title: "Curf Studio",
+  description: storeData.description,
+  alternates: { canonical: "/store/curf-studio/" },
+  openGraph: {
+    title: "Curf Studio | P19 Avenue",
+    description: storeData.description,
+    url: "/store/curf-studio/",
+    images: [storeData.heroImage],
+  },
+};
+
 export default function CurfStudioPage() {
-  return <StoreTemplate store={storeData} />;
+  return (
+    <>
+      <JsonLd
+        id="schema-breadcrumb"
+        data={breadcrumbSchema([
+          { name: "หน้าแรก", path: "/" },
+          { name: "ร้านค้าทั้งหมด", path: "/store/" },
+          { name: storeData.title, path: "/store/curf-studio/" },
+        ])}
+      />
+      <StoreTemplate store={storeData} />
+    </>
+  );
 }

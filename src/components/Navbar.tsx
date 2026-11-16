@@ -81,7 +81,7 @@ export default function Navbar() {
         <div className={`max-w-6xl mx-auto flex items-center justify-between ${isHome ? "px-6 pt-6 md:pt-10" : "px-4 py-4"}`}>
           <Link href="/" className="flex items-end">
             <Image
-              src={isHome ? "/image/p19-1w.png" : "/image/p19-1.png"}
+              src={isHome ? "/image/p19-1w.webp" : "/image/p19-1.webp"}
               alt="P19 Logo"
               width={200}
               height={100}

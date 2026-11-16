@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2">
             <Link href="/">
               <Image
-                src="/image/logo2-p19.png"
+                src="/image/logo2-p19.webp"
                 alt="P19 Logo"
                 width={120}
                 height={40}

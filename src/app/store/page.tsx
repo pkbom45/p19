@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "ร้านค้าทั้งหมด",
   description: "รวมร้านค้าและบริการทั้งหมดใน P19 Avenue — Cafe Amazon, Li Hua, Beyond, Velaa, Chaanin, Curf Studio และร้านค้าอื่นๆ อีกมากมาย",
+  alternates: { canonical: "/store/" },
   openGraph: {
     title: "ร้านค้าทั้งหมด | P19 Avenue",
     description: "รวมร้านค้าและบริการทั้งหมดใน P19 Avenue — คอมมูนิตี้มอลล์บนถนนพุทธบูชา",
@@ -65,6 +68,13 @@ const stores = [
 export default function StoreDirectory() {
   return (
     <main className="min-h-screen" style={{ backgroundColor: "#ebeae2" }}>
+      <JsonLd
+        id="schema-breadcrumb"
+        data={breadcrumbSchema([
+          { name: "หน้าแรก", path: "/" },
+          { name: "ร้านค้าทั้งหมด", path: "/store/" },
+        ])}
+      />
       <section className="w-full py-16 px-4 mt-30">
         <div className="max-w-6xl mx-auto">
           <h1

@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import StoreTemplate from "@/components/StoreTemplate";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo";
 
 const storeData = {
   logo: "/store-img/logo-tenant-B1-Cafe%20Amazon.jpg",
@@ -36,6 +39,30 @@ const storeData = {
   ],
 };
 
+export const metadata: Metadata = {
+  title: "Cafe Amazon",
+  description: storeData.description,
+  alternates: { canonical: "/store/cafeamazon-p19/" },
+  openGraph: {
+    title: "Cafe Amazon | P19 Avenue",
+    description: storeData.description,
+    url: "/store/cafeamazon-p19/",
+    images: [storeData.heroImage],
+  },
+};
+
 export default function CafeAmazonPage() {
-  return <StoreTemplate store={storeData} />;
+  return (
+    <>
+      <JsonLd
+        id="schema-breadcrumb"
+        data={breadcrumbSchema([
+          { name: "หน้าแรก", path: "/" },
+          { name: "ร้านค้าทั้งหมด", path: "/store/" },
+          { name: storeData.title, path: "/store/cafeamazon-p19/" },
+        ])}
+      />
+      <StoreTemplate store={storeData} />
+    </>
+  );
 }

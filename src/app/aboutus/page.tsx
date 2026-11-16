@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import OurStore from "@/components/OurStore";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "เกี่ยวกับเรา",
   description: "รู้จัก P19 Avenue — คอมมูนิตี้มอลล์บนถนนพุทธบูชา โดย บริษัท เบทเทอร์แลนด์ ดีเวลลอปเมนท์ จำกัด (BETTERLAND DEVELOPMENT CO., LTD.)",
+  alternates: { canonical: "/aboutus/" },
   openGraph: {
     title: "เกี่ยวกับเรา | P19 Avenue",
     description: "รู้จัก P19 Avenue — คอมมูนิตี้มอลล์บนถนนพุทธบูชา",
@@ -14,6 +17,13 @@ export const metadata: Metadata = {
 export default function AboutUsPage() {
   return (
     <main className="min-h-screen" style={{ backgroundColor: "#ebeae2" }}>
+      <JsonLd
+        id="schema-breadcrumb"
+        data={breadcrumbSchema([
+          { name: "หน้าแรก", path: "/" },
+          { name: "เกี่ยวกับเรา", path: "/aboutus/" },
+        ])}
+      />
       {/* Section 1 */}
       <section className="w-full py-24 px-4 mt-30">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-center">
@@ -21,7 +31,7 @@ export default function AboutUsPage() {
           <div className="w-full md:w-[30%]">
             <div className="relative w-full aspect-[3/5] overflow-hidden rounded-xl">
               <Image
-                src="/image/ab-1.png"
+                src="/image/ab-1.webp"
                 alt="About us image 1"
                 fill
                 sizes="(max-width: 768px) 100vw, 30vw"

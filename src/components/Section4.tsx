@@ -77,7 +77,7 @@ export default function Section4() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <Image
-              src="/image/6.png"
+              src="/image/6.webp"
               alt="P19 Avenue Facility"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -241,7 +241,7 @@ export default function Section4() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <Image
-              src="/image/7.png"
+              src="/image/7.webp"
               alt="P19 Avenue Location"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"

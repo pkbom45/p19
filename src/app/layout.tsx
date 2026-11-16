@@ -6,6 +6,18 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Script from "next/script";
+import JsonLd from "@/components/JsonLd";
+import {
+  OG_IMAGE,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  organizationSchema,
+  shoppingCenterSchema,
+  websiteSchema,
+} from "@/lib/seo";
 
 const buffalo = localFont({
   src: "./fonts/Buffalo.otf",
@@ -30,12 +42,9 @@ const poppins = Poppins({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const siteUrl = "https://p19avenue.com";
-const siteName = "P19 Avenue - The Neighborhood Mall";
-const defaultDescription =
-  "P19 Avenue — คอมมูนิตี้มอลล์บนถนนพุทธบูชา The Neighborhood Mall ที่รวมร้านค้าและบริการไว้ในที่เดียว";
-const businessNameTH = "บริษัท เบทเทอร์แลนด์ ดีเวลลอปเมนท์ จำกัด";
-const businessNameEN = "BETTERLAND DEVELOPMENT CO., LTD.";
+const siteUrl = SITE_URL;
+const siteName = SITE_NAME;
+const defaultDescription = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: {
@@ -51,21 +60,13 @@ export const metadata: Metadata = {
     siteName,
     title: siteName,
     description: defaultDescription,
-    url: siteUrl,
-    images: [
-      {
-        url: "/image/logo-p19.png",
-        width: 1200,
-        height: 630,
-        alt: "P19 Avenue",
-      },
-    ],
+    images: [{ url: OG_IMAGE, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: "P19 Avenue" }],
   },
   twitter: {
     card: "summary_large_image",
     title: siteName,
     description: defaultDescription,
-    images: ["/image/logo-p19.png"],
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -77,9 +78,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  alternates: {
-    canonical: siteUrl,
   },
   keywords: [
     "P19 Avenue",
@@ -110,77 +108,6 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: "#687369",
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ShoppingCenter",
-  name: "P19 Avenue",
-  alternateName: "P19 Avenue Putthabucha",
-  description: defaultDescription,
-  url: siteUrl,
-  telephone: "+66847748475",
-  email: "info.p19avenue@gmail.com",
-  founder: {
-    "@type": "Organization",
-    name: businessNameEN,
-    alternateName: businessNameTH,
-  },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "351/1 ถนนพุทธบูชา",
-    addressLocality: "แขวงบางมด เขตจอมทอง",
-    addressRegion: "กรุงเทพมหานคร",
-    postalCode: "10150",
-    addressCountry: "TH",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 13.6675,
-    longitude: 100.4667,
-  },
-  openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday", opens: "06:00", closes: "22:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Tuesday", opens: "06:00", closes: "22:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Wednesday", opens: "06:00", closes: "22:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "06:00", closes: "22:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "06:00", closes: "22:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "06:00", closes: "22:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "06:00", closes: "22:00" },
-  ],
-  image: `${siteUrl}/image/logo-p19.png`,
-  sameAs: [
-    "https://www.facebook.com/p19avenue",
-  ],
-};
-
-const localBusinessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  name: businessNameEN,
-  alternateName: businessNameTH,
-  url: siteUrl,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "351/1 ถนนพุทธบูชา",
-    addressLocality: "แขวงบางมด เขตจอมทอง",
-    addressRegion: "กรุงเทพมหานคร",
-    postalCode: "10150",
-    addressCountry: "TH",
-  },
-};
-
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: `${siteUrl}/`,
-    },
-  ],
 };
 
 export default function RootLayout({
@@ -220,25 +147,10 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="min-h-full flex flex-col">
-        {/* JSON-LD Schema Markup */}
-        <Script
-          id="schema-shopping-center"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-          strategy="beforeInteractive"
-        />
-        <Script
-          id="schema-local-business"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
-          strategy="beforeInteractive"
-        />
-        <Script
-          id="schema-breadcrumb"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-          strategy="beforeInteractive"
-        />
+        {/* JSON-LD ระดับเว็บ (ShoppingCenter / Organization / WebSite) — breadcrumb & FAQ ประกาศที่หน้าเพจ */}
+        <JsonLd id="schema-shopping-center" data={shoppingCenterSchema()} />
+        <JsonLd id="schema-organization" data={organizationSchema()} />
+        <JsonLd id="schema-website" data={websiteSchema()} />
         <Navbar />
         {children}
         <Footer />

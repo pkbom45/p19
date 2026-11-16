@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import StoreTemplate from "@/components/StoreTemplate";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo";
 
 const storeData = {
   logo: "/store-img/logo-tenant-A1-Beyond.jpg",
@@ -35,6 +38,30 @@ const storeData = {
   ],
 };
 
+export const metadata: Metadata = {
+  title: "Beyond",
+  description: storeData.description,
+  alternates: { canonical: "/store/beyond/" },
+  openGraph: {
+    title: "Beyond | P19 Avenue",
+    description: storeData.description,
+    url: "/store/beyond/",
+    images: [storeData.heroImage],
+  },
+};
+
 export default function BeyondPage() {
-  return <StoreTemplate store={storeData} />;
+  return (
+    <>
+      <JsonLd
+        id="schema-breadcrumb"
+        data={breadcrumbSchema([
+          { name: "หน้าแรก", path: "/" },
+          { name: "ร้านค้าทั้งหมด", path: "/store/" },
+          { name: storeData.title, path: "/store/beyond/" },
+        ])}
+      />
+      <StoreTemplate store={storeData} />
+    </>
+  );
 }

@@ -9,7 +9,7 @@ export default function Section3() {
       {/* Full width background image */}
       <div className="relative w-full h-[600px]">
         <Image
-          src="/image/bb1.png"
+          src="/image/bb1.webp"
           alt="Be Our Next Partner"
           fill
           sizes="100vw"

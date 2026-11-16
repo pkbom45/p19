@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import StoreTemplate from "@/components/StoreTemplate";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo";
 
 const storeData = {
   logo: "/store-img/logo-tenant-A4-Chanin.jpg",
@@ -34,6 +37,30 @@ const storeData = {
   ],
 };
 
+export const metadata: Metadata = {
+  title: "Chaanin Massage",
+  description: storeData.description,
+  alternates: { canonical: "/store/chaanin/" },
+  openGraph: {
+    title: "Chaanin Massage | P19 Avenue",
+    description: storeData.description,
+    url: "/store/chaanin/",
+    images: [storeData.heroImage],
+  },
+};
+
 export default function ChaaninPage() {
-  return <StoreTemplate store={storeData} />;
+  return (
+    <>
+      <JsonLd
+        id="schema-breadcrumb"
+        data={breadcrumbSchema([
+          { name: "หน้าแรก", path: "/" },
+          { name: "ร้านค้าทั้งหมด", path: "/store/" },
+          { name: storeData.title, path: "/store/chaanin/" },
+        ])}
+      />
+      <StoreTemplate store={storeData} />
+    </>
+  );
 }

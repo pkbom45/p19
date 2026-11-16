@@ -39,7 +39,7 @@ export default function Section5() {
             <motion.div className="flex justify-start mb-4" variants={itemVariants}>
               <div className="relative w-[300px] h-[300px] overflow-hidden rounded-lg">
                 <Image
-                  src="/image/6.png"
+                  src="/image/6.webp"
                   alt="ELEVATE left"
                   fill
                   className="object-cover"
@@ -48,8 +48,8 @@ export default function Section5() {
               </div>
             </motion.div>
 
-            {/* Row 2 - ELEVATE */}
-            <motion.h1
+            {/* Row 2 - ELEVATE (มองเห็น) + H1 สำหรับ SEO/AI (sr-only) */}
+            <motion.div
               className="font-thin text-center z-10"
               style={{
                 fontSize: "clamp(4rem, 12vw, 10rem)",
@@ -62,7 +62,10 @@ export default function Section5() {
               variants={itemVariants}
             >
               ELEVATE
-            </motion.h1>
+            </motion.div>
+            <h1 className="sr-only">
+              P19 Avenue (P19 Avenue Putthabucha) — คอมมูนิตี้มอลล์บนถนนพุทธบูชา กรุงเทพฯ · ELEVATE your EVERY DAY
+            </h1>
 
             {/* Row 3 - your (bouncing) */}
             <motion.h2
@@ -88,8 +91,8 @@ export default function Section5() {
               your
             </motion.h2>
 
-            {/* Row 4 - EVERY DAY */}
-            <motion.h1
+            {/* Row 4 - EVERY DAY (ไม่ใช่ h1 — หน้าเดียวควรมี h1 เดียว) */}
+            <motion.div
               className="font-thin text-center z-10"
               style={{
                 fontSize: "clamp(4rem, 12vw, 10rem)",
@@ -102,13 +105,13 @@ export default function Section5() {
               variants={itemVariants}
             >
               EVERY DAY
-            </motion.h1>
+            </motion.div>
 
             {/* Row 5 - Picture on right side */}
             <motion.div className="flex justify-end z-8" style={{ marginTop: "-130px" }} variants={itemVariants}>
               <div className="relative w-[300px] h-[300px] overflow-hidden rounded-lg">
                 <Image
-                  src="/image/8.png"
+                  src="/image/8.webp"
                   alt="ELEVATE right"
                   fill
                   className="object-cover"
@@ -126,8 +129,8 @@ export default function Section5() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {/* ELEVATE */}
-            <motion.h1
+            {/* ELEVATE (mobile — ไม่ใช่ h1) */}
+            <motion.div
               className="font-thin text-center z-10 w-full"
               style={{
                 fontSize: "clamp(2.8rem, 14vw, 4.5rem)",
@@ -139,7 +142,7 @@ export default function Section5() {
               variants={itemVariants}
             >
               ELEVATE
-            </motion.h1>
+            </motion.div>
 
             {/* your (bouncing) */}
             <motion.h2
@@ -164,8 +167,8 @@ export default function Section5() {
               your
             </motion.h2>
 
-            {/* EVERY DAY */}
-            <motion.h1
+            {/* EVERY DAY (mobile — ไม่ใช่ h1) */}
+            <motion.div
               className="font-thin text-center z-10 mt-1 w-full"
               style={{
                 fontSize: "clamp(2.2rem, 11vw, 3.8rem)",
@@ -177,13 +180,13 @@ export default function Section5() {
               variants={itemVariants}
             >
               EVERY DAY
-            </motion.h1>
+            </motion.div>
 
             {/* Picture centered */}
             <motion.div className="flex justify-center z-8 mt-6" variants={itemVariants}>
               <div className="relative w-[200px] h-[200px] overflow-hidden rounded-xl shadow-lg">
                 <Image
-                  src="/image/8.png"
+                  src="/image/8.webp"
                   alt="ELEVATE"
                   fill
                   className="object-cover"

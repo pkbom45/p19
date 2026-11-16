@@ -4,11 +4,11 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 const items = [
-  { src: "/image/1.png", alt: "Coffee and Tea", label: "Coffee and Tea" },
-  { src: "/image/2.png", alt: "Food and Beverage", label: "Food and Beverage" },
-  { src: "/image/3.png", alt: "Service and Massage", label: "Service and Massage" },
-  { src: "/image/4.png", alt: "Beauty and Salon", label: "Beauty and Salon" },
-  { src: "/image/5.png", alt: "Activities - Pilates", label: "Activities - Pilates" },
+  { src: "/image/1.webp", alt: "Coffee and Tea", label: "Coffee and Tea" },
+  { src: "/image/2.webp", alt: "Food and Beverage", label: "Food and Beverage" },
+  { src: "/image/3.webp", alt: "Service and Massage", label: "Service and Massage" },
+  { src: "/image/4.webp", alt: "Beauty and Salon", label: "Beauty and Salon" },
+  { src: "/image/5.webp", alt: "Activities - Pilates", label: "Activities - Pilates" },
 ];
 
 const containerVariants = {
