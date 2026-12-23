@@ -145,6 +145,20 @@ export default function RootLayout({
             gtag('config', 'G-2ZZPCR6012');
           `}
         </Script>
+        {/* Google Tag Manager */}
+        <Script
+          id="google-tag-manager"
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-THK4BT4V"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-datalayer-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </head>
       <body className="min-h-full flex flex-col">
         {/* JSON-LD ระดับเว็บ (ShoppingCenter / Organization / WebSite) — breadcrumb & FAQ ประกาศที่หน้าเพจ */}

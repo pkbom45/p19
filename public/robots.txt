@@ -10,13 +10,23 @@ User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
 
-# AI training — ปิดการเก็บข้อมูลเพื่อนำไปเทรน
+# Google Search / AI Overview (Googlebot + Google-Extended)
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+# AI training / grounding — อนุญาตให้เก็บเนื้อหาเพื่อนำไปตอบผู้ใช้
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
 User-agent: CCBot
-User-agent: Bytespider
 User-agent: Applebot-Extended
-Disallow: /
+Allow: /
+Disallow: /api/
+
+# ByteDance / Doubao — เปิดให้เก็บเนื้อหา
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
 
 Sitemap: https://p19avenue.com/sitemap.xml
